@@ -1,0 +1,194 @@
+/* ========================== RESET ========================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ========================== BODY BACKGROUND ========================== */
+body, html, #root {
+  width: 100%;
+  height: 100%;
+  font-family: "Segoe UI", sans-serif;
+
+  /* Premium green gradient background */
+  background: linear-gradient(135deg, #0b3d2e, #0f9d58, #34c38f);
+  background-attachment: fixed;
+
+  overflow-x: hidden; /* prevent horizontal scroll */
+}
+
+/* ========================== NAVBAR ========================== */
+.navbar {
+  width: 100%;
+  position: fixed;
+  top: 0;
+  left: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 25px;
+
+  background: rgba(15, 157, 88, 0.75); /* green glass */
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255,255,255,0.2);
+  z-index: 999;
+  flex-wrap: wrap;
+  box-sizing: border-box;
+}
+
+.navbar-left h2 {
+  margin: 0;
+  color: #fff;
+  font-size: 1.6rem;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.navbar-links {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.navbar-links button {
+  background: transparent;
+  border: none;
+  color: #fff;
+  font-size: 0.95rem;
+  cursor: pointer;
+  font-weight: 600;
+  padding: 6px 10px;
+  transition: 0.3s;
+}
+
+.navbar-links button:hover {
+  background: rgba(255,255,255,0.2);
+  border-radius: 5px;
+}
+
+.navbar-right {
+  margin-left: 20px;
+}
+
+.navbar-right button {
+  background: rgba(255,255,255,0.25);
+  border: none;
+  color: #fff;
+  padding: 7px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.navbar-right button:hover {
+  background: rgba(255,255,255,0.4);
+}
+
+/* Hamburger for mobile */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+}
+
+.hamburger div {
+  width: 26px;
+  height: 3px;
+  background: #fff;
+  border-radius: 2px;
+}
+
+/* ========================== GLASS BODY CONTENT ========================== */
+.page-glass {
+  min-height: calc(100vh - 65px); /* full height minus navbar */
+  margin-top: 65px; /* starts below navbar */
+  padding: 25px;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(18px);
+  border-radius: 20px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+  animation: fadeIn 0.6s ease-in-out;
+}
+
+/* ========================== PAGE TRANSITION ========================== */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ========================== TEXT & HEADERS ========================== */
+h1, h2, h3 {
+  color: #fff;
+  margin-bottom: 15px;
+}
+
+p {
+  color: rgba(255,255,255,0.9);
+  line-height: 1.6;
+}
+
+/* ========================== BUTTONS GLOBAL ========================== */
+button {
+  transition: 0.3s ease;
+}
+
+button:hover {
+  transform: translateY(-2px);
+}
+
+/* ========================== CARD LOOK ========================== */
+.glass-card {
+  background: rgba(255,255,255,0.15);
+  backdrop-filter: blur(12px);
+  padding: 20px;
+  border-radius: 15px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+  margin-bottom: 20px;
+  width: 100%;
+}
+
+/* ========================== RESPONSIVE ========================== */
+@media (max-width: 768px) {
+  .navbar-links {
+    display: none;
+    flex-direction: column;
+    width: 100%;
+    margin-top: 15px;
+    padding: 0 20px;
+  }
+
+  .navbar-links.active {
+    display: flex;
+    animation: slideIn 0.3s ease forwards;
+  }
+
+  .hamburger {
+    display: flex;
+  }
+
+  .navbar-right {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    margin-top: 10px;
+  }
+
+  .navbar-right button {
+    width: 100%;
+  }
+
+  .page-glass {
+    padding: 15px;
+  }
+}
+
+@keyframes slideIn {
+  from { transform: translateX(100%); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}

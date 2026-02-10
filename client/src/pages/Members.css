@@ -1,0 +1,139 @@
+/* ================= MEMBERS PAGE ================= */
+
+.members-page {
+  padding-top: 80px; /* avoids hiding under navbar */
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+/* ================= ADD MEMBER FORM ================= */
+
+.member-form {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.member-form input,
+.member-form select {
+  padding: 8px 12px;
+  border-radius: 6px;
+  border: 1px solid rgba(0,0,0,0.2);
+  flex: 1;
+  min-width: 200px;
+  background: rgba(255,255,255,0.9);
+}
+
+.member-form button {
+  padding: 8px 15px;
+  border-radius: 6px;
+  border: none;
+  background: rgba(34,139,34,0.8);
+  color: #fff;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.member-form button:hover {
+  background: rgba(34,139,34,1);
+}
+
+/* ================= MEMBERS GRID ================= */
+
+.members-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+/* ================= MEMBER CARD ================= */
+
+.member-card {
+  padding: 15px;
+  border-radius: 12px;
+  background: rgba(255,255,255,0.15);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+
+  transition: 0.3s;
+}
+
+.member-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+}
+
+/* ================= MEMBER IMAGE ================= */
+
+.member-image {
+  width: 100px;
+  height: 100px;
+  margin-bottom: 10px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 3px solid rgba(34,139,34,0.8);
+}
+
+.member-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ================= MEMBER INFO ================= */
+
+.member-info h3 {
+  margin: 5px 0;
+  font-size: 18px;
+  color: #222;
+}
+
+/* ================= ROLE BADGE ================= */
+
+.member-role {
+  display: inline-block;
+  background: rgba(34,139,34,0.9);
+  color: white;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  margin-top: 6px;
+  margin-bottom: 8px;
+  text-transform: capitalize;
+}
+
+/* ================= ADMIN INFO ================= */
+
+.admin-info {
+  margin-top: 8px;
+  font-size: 13px;
+  color: #333;
+}
+
+.admin-info p {
+  margin: 3px 0;
+}
+
+/* ================= MOBILE ================= */
+
+@media (max-width: 600px) {
+  .member-form {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .member-form input,
+  .member-form select,
+  .member-form button {
+    width: 100%;
+  }
+}

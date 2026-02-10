@@ -1,0 +1,146 @@
+/* ========================== VARIABLES ========================== */
+:root {
+  --navbar-bg: rgba(34, 139, 34, 0.85);
+  --navbar-border: rgba(255, 255, 255, 0.2);
+  --link-bg: rgba(255, 255, 255, 0.2);
+  --link-hover-bg: rgba(255, 255, 255, 0.4);
+  --button-bg: rgba(255, 255, 255, 0.25);
+  --button-hover-bg: rgba(255, 255, 255, 0.45);
+  --navbar-padding: 12px 25px;
+  --link-padding: 8px 15px;
+  --button-padding: 8px 15px;
+  --border-radius: 5px;
+  --button-radius: 6px;
+  --hamburger-width: 26px;
+  --hamburger-height: 3px;
+}
+
+/* ========================== NAVBAR ========================== */
+.navbar {
+  width: 100%;
+  position: fixed;
+  top: 0;
+  left: 0;
+  display: flex;
+  justify-content: space-between; /* logo left, links center, logout right */
+  align-items: center;
+  padding: var(--navbar-padding);
+  background: var(--navbar-bg);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--navbar-border);
+  z-index: 1000;
+  box-sizing: border-box;
+  flex-wrap: nowrap; /* prevent wrapping on desktop */
+}
+
+/* LOGO */
+.navbar-logo, .navbar-left h2 {
+  margin: 0;
+  font-size: 1.6rem;
+  color: #fff;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* LINKS */
+.navbar-links {
+  display: flex;
+  gap: 15px;
+  flex: 1; /* take available space */
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap; /* allow wrapping for long menus if needed */
+}
+
+.navbar-links a {
+  text-decoration: none;
+  color: #fff;
+  font-weight: 600;
+  padding: var(--link-padding);
+  border-radius: var(--border-radius);
+  background: var(--link-bg);
+  transition: 0.3s;
+}
+
+.navbar-links a:hover {
+  background: var(--link-hover-bg);
+}
+
+/* RIGHT: logout button */
+.navbar-right {
+  display: flex;
+  flex-shrink: 0; /* prevent shrinking */
+  gap: 10px;
+  align-items: center;
+}
+
+.navbar-right button {
+  background: var(--button-bg);
+  border: none;
+  color: #fff;
+  padding: var(--button-padding);
+  border-radius: var(--button-radius);
+  cursor: pointer;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.navbar-right button:hover {
+  background: var(--button-hover-bg);
+}
+
+/* HAMBURGER */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+}
+
+.hamburger div {
+  width: var(--hamburger-width);
+  height: var(--hamburger-height);
+  background: #fff;
+  border-radius: 2px;
+}
+
+/* ========================== MOBILE ========================== */
+@media (max-width: 768px) {
+  .navbar {
+    flex-wrap: wrap; /* allow wrapping in mobile */
+  }
+
+  .navbar-links {
+    display: none;
+    flex-direction: column;
+    width: 100%;
+    margin-top: 10px;
+    padding: 0 20px;
+    gap: 10px;
+  }
+
+  .navbar-links.active {
+    display: flex;
+    animation: slideIn 0.3s ease forwards;
+  }
+
+  .navbar-right {
+    width: 100%;
+    justify-content: center;
+    margin-top: 10px;
+  }
+
+  .navbar-right button {
+    width: 90%;
+  }
+
+  .hamburger {
+    display: flex;
+  }
+}
+
+/* ========================== ANIMATION ========================== */
+@keyframes slideIn {
+  from { transform: translateX(100%); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}

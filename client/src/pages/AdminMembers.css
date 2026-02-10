@@ -1,0 +1,139 @@
+/* Container */
+.admin-members-container {
+  padding-top: 80px; /* avoids hiding under navbar */
+  max-width: 900px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+/* Form for adding/editing members */
+.member-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.member-form input,
+.member-form select {
+  padding: 8px 12px;
+  border-radius: 6px;
+  border: 1px solid rgba(0,0,0,0.2);
+  flex: 1 1 200px;
+}
+
+.member-form button {
+  padding: 8px 15px;
+  border-radius: 6px;
+  border: none;
+  background: rgba(34,139,34,0.8);
+  color: #fff;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.member-form button:hover {
+  background: rgba(34,139,34,1);
+}
+
+/* Members List */
+.members-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  list-style: none;
+  padding: 0;
+}
+
+/* Member Card */
+.member-card {
+  padding: 15px;
+  border-radius: 12px;
+  background: rgba(255,255,255,0.1);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+/* Viewing member */
+.view-member-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.view-member-card img {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.member-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.member-info p {
+  margin: 0;
+  font-weight: 500;
+}
+
+.member-info .role {
+  font-size: 0.9em;
+  color: #555;
+}
+
+/* Edit buttons */
+.member-actions,
+.edit-buttons {
+  display: flex;
+  gap: 10px;
+}
+
+.member-actions button,
+.edit-buttons button {
+  padding: 5px 10px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  color: #fff;
+  font-weight: 500;
+}
+
+.member-actions button:first-child,
+.edit-buttons button:first-child {
+  background: #007bff; /* Edit button */
+}
+
+.member-actions button:last-child,
+.edit-buttons button:last-child {
+  background: red; /* Delete button */
+}
+
+.edit-member-card {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.edit-member-card input,
+.edit-member-card select {
+  padding: 5px;
+  border-radius: 5px;
+  border: 1px solid rgba(0,0,0,0.2);
+  flex: 1 1 45%;
+}
+
+.edit-member-card label {
+  flex: 1 1 45%;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
